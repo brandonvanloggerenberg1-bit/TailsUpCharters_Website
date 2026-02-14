@@ -1,0 +1,62 @@
+﻿@model List<Booking>
+
+@{
+    ViewData["Title"] = "Admin - Bookings";
+}
+
+<section class="py-5" style="background:#f4f7fa; min-height:80vh;">
+    <div class="container">
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1 class="fw-bold">Bookings Dashboard</h1>
+        </div>
+
+        <div class="card shadow-lg border-0 rounded-4">
+            <div class="card-body">
+
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Trip Date</th>
+                                <th>Package</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+
+                            @if (Model.Count == 0)
+                            {
+                                <tr>
+                                    <td colspan="6" class="text-center text-muted py-4">
+                                        No bookings yet
+                                    </td>
+                                </tr>
+                            }
+                            else
+                            {
+                                foreach (var booking in Model)
+                                {
+                                    <tr>
+                                        <td>@booking.Id</td>
+                                        <td>@booking.CustomerName</td>
+                                        <td>@booking.Email</td>
+                                        <td>@booking.Phone</td>
+                                        <td>@booking.TripDate.ToShortDateString()</td>
+                                        <td>@booking.TripName</td>
+                                    </tr>
+                                }
+                            }
+
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</section>
